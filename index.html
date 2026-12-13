@@ -720,7 +720,7 @@
           <button type="button" onclick="closeLessonModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-bold hover:bg-slate-700 transition">Đóng</button>
           <a id="modal-download-btn" href="#" target="_blank" rel="noopener" onclick="return handleDownloadClick(event)"
             class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 text-slate-950 font-display font-extrabold text-xs hover:brightness-110 shadow-lg shadow-amber-500/20 transition">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            <svg id="modal-download-icon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
             <span id="modal-download-label">Tải PDF về máy</span>
           </a>
         </div>
@@ -1120,12 +1120,17 @@
       document.getElementById('modal-body').innerHTML = item.previewHtml;
 
       const dlBtn = document.getElementById('modal-download-btn');
+      const dlIcon = document.getElementById('modal-download-icon');
       const dlLabel = document.getElementById('modal-download-label');
       const quotaHint = document.getElementById('modal-quota-hint');
+
+      const pdfIconSvg = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>';
+      const externalLinkSvg = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>';
 
       if (item.type === 'pdf') {
         dlBtn.href = item.downloadUrl || item.fileUrl;
         dlBtn.setAttribute('download', '');
+        if (dlIcon) dlIcon.innerHTML = pdfIconSvg;
         dlLabel.textContent = 'Tải PDF về máy';
         quotaHint.innerHTML = isVipUser
           ? 'Tài khoản <strong class="text-cyan-400">VIP</strong>: Tải không giới hạn'
@@ -1133,7 +1138,8 @@
       } else {
         dlBtn.href = item.downloadUrl || item.fileUrl;
         dlBtn.removeAttribute('download');
-        dlLabel.textContent = 'Mở trên YouTube ↗';
+        if (dlIcon) dlIcon.innerHTML = externalLinkSvg;
+        dlLabel.textContent = 'Mở trên YouTube';
         quotaHint.innerHTML = 'Đang phát video trực tiếp tại MBM Math';
       }
 
