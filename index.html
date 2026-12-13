@@ -76,6 +76,33 @@
       transform: translateY(0);
     }
 
+
+    @keyframes hotPulseGlow {
+      0%, 100% {
+        box-shadow: 0 0 12px rgba(245, 158, 11, 0.35), inset 0 0 8px rgba(245, 158, 11, 0.15);
+        border-color: rgba(250, 204, 21, 0.8);
+      }
+      50% {
+        box-shadow: 0 0 24px rgba(34, 211, 238, 0.55), inset 0 0 14px rgba(245, 158, 11, 0.25);
+        border-color: rgba(34, 211, 238, 0.9);
+      }
+    }
+    .hot-banner-box {
+      animation: hotPulseGlow 2.2s infinite ease-in-out;
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 22s linear infinite;
+    }
+    .hot-banner-box:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
     /* Custom scrollbar */
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: #070B14; }
@@ -96,7 +123,6 @@
         <div class="flex items-center gap-3 shrink-0">
           <a href="#home" class="flex items-center gap-3 group">
             <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full shadow-lg shadow-amber-500/10 group-hover:scale-105 transition-transform">
-              <!-- SVG LOGO CHÍNH THỨC CỦA MBM MATH -->
               <svg id="brand-logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" class="w-full h-full">
                 <defs>
                   <style type="text/css">
@@ -201,26 +227,38 @@
           <a href="#home" class="px-3 py-2 rounded-lg text-slate-200 hover:text-amber-400 hover:bg-slate-800/60 transition">Trang chủ</a>
           <a href="#about" class="px-3 py-2 rounded-lg text-slate-200 hover:text-amber-400 hover:bg-slate-800/60 transition">Giới thiệu</a>
 
-          <!-- Dropdown: Kho Tài Liệu & Video -->
+          <!-- Dropdown: Kho Tài Liệu & Video (Đủ 7 danh mục) -->
           <div class="relative nav-dropdown">
             <button type="button" class="flex items-center gap-1.5 px-3 py-2 rounded-lg text-slate-200 hover:text-cyan-400 hover:bg-slate-800/60 transition">
               <span>Kho Tài Liệu &amp; Video</span>
               <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
             </button>
-            <div class="nav-dropdown-menu opacity-0 invisible translate-y-2 transition-all duration-200 absolute left-0 mt-1 w-64 rounded-xl bg-[#0D1322] border border-slate-700/80 shadow-2xl p-2 z-50">
-              <a href="#library" onclick="filterMaterials('all')" class="flex items-center justify-between px-3 py-2.5 rounded-lg hover:bg-slate-800 text-slate-200 hover:text-amber-400">
-                <span>Tất cả chuyên đề</span>
-                <span class="text-xs px-2 py-0.5 rounded bg-slate-800 text-cyan-400">Full</span>
+            <div class="nav-dropdown-menu opacity-0 invisible translate-y-2 transition-all duration-200 absolute left-0 mt-1 w-72 rounded-xl bg-[#0D1322] border border-slate-700/80 shadow-2xl p-2 z-50">
+              <a href="#library" onclick="selectCategory('all')" class="flex items-center justify-between px-3 py-2 rounded-lg hover:bg-slate-800 text-slate-200 hover:text-amber-400">
+                <span>Tất cả học liệu</span>
+                <span class="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-cyan-400">Full</span>
               </a>
-              <a href="#library" onclick="filterMaterials('12')" class="flex items-center justify-between px-3 py-2.5 rounded-lg hover:bg-slate-800 text-slate-200 hover:text-amber-400">
-                <span>Toán 12 &amp; Luyện thi ĐH</span>
-                <span class="text-xs text-amber-400">Hot</span>
+              <div class="my-1 border-t border-slate-800"></div>
+              <a href="#library" onclick="selectCategory('12')" class="flex items-center justify-between px-3 py-2 rounded-lg hover:bg-slate-800 text-slate-200 hover:text-amber-400">
+                <span>Toán 12 &amp; LTĐH</span>
+                <span class="text-[11px] text-amber-400">Hot</span>
               </a>
-              <a href="#library" onclick="filterMaterials('11')" class="flex items-center justify-between px-3 py-2.5 rounded-lg hover:bg-slate-800 text-slate-200 hover:text-amber-400">
-                <span>Toán 11 (Kết nối tri thức)</span>
+              <a href="#library" onclick="selectCategory('11')" class="block px-3 py-2 rounded-lg hover:bg-slate-800 text-slate-200 hover:text-amber-400">
+                Toán 11
               </a>
-              <a href="#library" onclick="filterMaterials('10')" class="flex items-center justify-between px-3 py-2.5 rounded-lg hover:bg-slate-800 text-slate-200 hover:text-amber-400">
-                <span>Toán 10 &amp; Toán Thực Tế</span>
+              <a href="#library" onclick="selectCategory('10')" class="block px-3 py-2 rounded-lg hover:bg-slate-800 text-slate-200 hover:text-amber-400">
+                Toán 10
+              </a>
+              <div class="my-1 border-t border-slate-800"></div>
+              <a href="#library" onclick="selectCategory('dethi')" class="block px-3 py-2 rounded-lg hover:bg-slate-800 text-cyan-300 hover:text-amber-400">
+                Đề thi
+              </a>
+              <a href="#library" onclick="selectCategory('chuyende')" class="block px-3 py-2 rounded-lg hover:bg-slate-800 text-cyan-300 hover:text-amber-400">
+                Chuyên đề
+              </a>
+              <a href="#library" onclick="selectCategory('vdc')" class="flex items-center justify-between px-3 py-2 rounded-lg hover:bg-slate-800 text-amber-300 hover:text-amber-400">
+                <span>Câu hỏi VDC</span>
+                <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300">9+</span>
               </a>
             </div>
           </div>
@@ -268,7 +306,7 @@
       <div id="mobile-menu" class="hidden lg:hidden pb-4 pt-2 border-t border-slate-800 space-y-1 text-sm">
         <a href="#home" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-slate-200 hover:bg-slate-800">Trang chủ</a>
         <a href="#about" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-slate-200 hover:bg-slate-800">Giới thiệu GV. Trần Thanh Hải</a>
-        <a href="#library" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-cyan-400 hover:bg-slate-800">Kho Tài Liệu &amp; Video</a>
+        <a href="#library" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-cyan-400 hover:bg-slate-800">Kho Tài Liệu &amp; Video (7 Thẻ)</a>
         <a href="#courses" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-amber-400 hover:bg-slate-800">Khóa Học Tự Học &amp; Livestream</a>
         <a href="#tools" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-cyan-300 hover:bg-slate-800">Công cụ MBM Calc Oxyz v2.0</a>
       </div>
@@ -276,8 +314,41 @@
   </header>
 
   <!-- =====================================================================
+       THANH THÔNG BÁO NỘI DUNG HOT NHẤP NHÁY & CHỮ CHẠY (TRÊN CÙNG TRANG CHỦ)
+       (Thầy chỉnh nội dung và mã bài giảng Hot ở biến HOT_FEATURED_CONFIG cuối file)
+       ===================================================================== -->
+  <div id="hot-announcement-wrapper" class="bg-gradient-to-r from-[#090E1A] via-[#11192E] to-[#090E1A] border-b border-amber-500/30 py-2.5 px-3 sm:px-6">
+    <div class="max-w-7xl mx-auto">
+      <div onclick="openHotContent()" role="button" tabindex="0"
+        class="hot-banner-box cursor-pointer group relative flex items-center justify-between gap-3 rounded-xl bg-[#0D1426]/95 border border-amber-400/70 px-3 py-2 sm:px-4 sm:py-2.5 overflow-hidden transition-transform hover:scale-[1.005]">
+        
+        <!-- Nhãn HOT nhấp nháy bên trái -->
+        <div class="shrink-0 flex items-center gap-2 px-2.5 py-1 rounded-lg bg-gradient-to-r from-red-600 via-amber-500 to-yellow-400 text-slate-950 font-display font-black text-[11px] sm:text-xs uppercase tracking-wider shadow-md z-10">
+          <span class="w-2 h-2 rounded-full bg-slate-950 animate-ping"></span>
+          <span id="hot-badge-text">MỚI • HOT</span>
+        </div>
+
+        <!-- Vùng chữ chạy mượt mà ở giữa -->
+        <div class="flex-1 overflow-hidden relative">
+          <div class="marquee-track flex items-center gap-12 text-xs sm:text-sm font-display font-bold text-amber-300 group-hover:text-cyan-300 transition-colors">
+            <span id="hot-marquee-text-1" class="whitespace-nowrap"></span>
+            <span class="text-cyan-400">✦</span>
+            <span id="hot-marquee-text-2" class="whitespace-nowrap"></span>
+            <span class="text-cyan-400">✦</span>
+          </div>
+        </div>
+
+        <!-- Nút XEM NGAY nhấp nháy bên phải -->
+        <div class="shrink-0 flex items-center gap-1.5 px-3 py-1 rounded-lg bg-cyan-500/20 border border-cyan-400/60 text-cyan-300 group-hover:bg-amber-400 group-hover:text-slate-950 group-hover:border-amber-400 font-display font-extrabold text-[11px] sm:text-xs transition z-10">
+          <span class="animate-pulse">XEM NGAY</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
        1. PHẦN MỞ ĐẦU (HERO SECTION)
-       (Thầy có thể chỉnh sửa trực tiếp các dòng tiêu đề bên dưới)
        ===================================================================== -->
   <section id="home" class="relative pt-12 pb-20 sm:pt-16 sm:pb-24 px-4 max-w-7xl mx-auto">
     <div class="grid lg:grid-cols-12 gap-10 items-center">
@@ -291,7 +362,7 @@
         </h1>
 
         <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
-          Hệ thống bài giảng trực quan, phân tích bản chất toán học sâu sắc từ cơ bản đến vận dụng cao. Cung cấp kho chuyên đề PDF, video tự học theo chủ đề và các lớp livestream luyện thi Đại học bám sát chương trình mới.
+          Hệ thống bài giảng trực quan, phân tích bản chất toán học sâu sắc từ cơ bản đến vận dụng cao. Cung cấp kho chuyên đề PDF, đề thi thử, câu hỏi VDC và các lớp livestream luyện thi Đại học bám sát chương trình mới.
         </p>
 
         <div class="flex flex-wrap items-center gap-4 pt-2">
@@ -368,7 +439,6 @@
 
   <!-- =====================================================================
        2. PHẦN GIỚI THIỆU GIẢNG VIÊN (ABOUT SECTION)
-       (Thầy chỉnh sửa tiểu sử, triết lý giảng dạy, thông tin liên hệ tại đây)
        ===================================================================== -->
   <section id="about" class="py-16 px-4 max-w-7xl mx-auto border-t border-slate-800/70">
     <div class="rounded-3xl bg-[#0D1322] border border-slate-800 p-6 sm:p-10 lg:p-12 shadow-xl">
@@ -376,7 +446,6 @@
         <div class="lg:col-span-4 flex flex-col items-center text-center">
           <div class="w-44 h-44 sm:w-52 sm:h-52 rounded-full p-1.5 bg-gradient-to-tr from-amber-500 via-yellow-400 to-cyan-400 shadow-xl">
             <div class="w-full h-full rounded-full bg-[#070B14] flex items-center justify-center overflow-hidden">
-              <!-- Sử dụng lại biểu tượng logo thương hiệu MBM Math -->
               <svg viewBox="0 0 600 600" class="w-full h-full">
                 <use href="#brand-logo-svg"></use>
               </svg>
@@ -414,30 +483,90 @@
   </section>
 
   <!-- =====================================================================
-       3. KHO TÀI LIỆU PDF & VIDEO BÀI GIẢNG (CÓ HẠN MỨC TẢI)
+       3. KHO TÀI LIỆU PDF & VIDEO BÀI GIẢNG (7 THẺ CHÍNH + 4 TÙY CHỌN CON + LIST TIÊU ĐỀ)
        ===================================================================== -->
   <section id="library" class="py-16 px-4 max-w-7xl mx-auto border-t border-slate-800/70">
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-      <div>
-        <span class="text-xs font-bold uppercase tracking-widest text-cyan-400">Tài nguyên học tập</span>
-        <h2 class="section-title font-display font-black text-white mt-1">
-          Kho Tài Liệu Chuyên Đề &amp; Video Bài Giảng
-        </h2>
-        <p class="text-slate-400 text-sm mt-1">
-          Học sinh được tải miễn phí tối đa <strong class="text-amber-400">3 tài liệu/tuần</strong>. Nâng cấp VIP để tải không giới hạn toàn bộ kho đề &amp; video.
-        </p>
+    <div class="mb-6">
+      <span class="text-xs font-bold uppercase tracking-widest text-cyan-400">Tài nguyên học tập</span>
+      <h2 class="section-title font-display font-black text-white mt-1">
+        Kho Tài Liệu Chuyên Đề &amp; Video Bài Giảng
+      </h2>
+      <p class="text-slate-400 text-sm mt-1">
+        Học sinh được tải miễn phí tối đa <strong class="text-amber-400">3 tài liệu/tuần</strong>. Chọn thẻ chuyên mục bên dưới, sau đó chọn loại học liệu để xem danh sách tiêu đề chi tiết.
+      </p>
+    </div>
+
+    <!-- HÀNG 1: 7 THẺ CHÍNH (Tất cả, Toán 10, Toán 11, Toán 12 & LTĐH, Đề thi, Chuyên đề, Câu hỏi VDC) -->
+    <div class="flex flex-wrap gap-2 pb-4 border-b border-slate-800/80" id="category-tabs">
+      <button type="button" onclick="selectCategory('all')" data-cat="all" class="cat-btn px-4 py-2.5 rounded-xl text-xs font-display font-extrabold bg-amber-500 text-slate-950 shadow-md shadow-amber-500/20 transition">
+        Tất cả
+      </button>
+      <button type="button" onclick="selectCategory('10')" data-cat="10" class="cat-btn px-4 py-2.5 rounded-xl text-xs font-display font-bold bg-slate-900 text-slate-300 border border-slate-700 hover:border-amber-400 transition">
+        Toán 10
+      </button>
+      <button type="button" onclick="selectCategory('11')" data-cat="11" class="cat-btn px-4 py-2.5 rounded-xl text-xs font-display font-bold bg-slate-900 text-slate-300 border border-slate-700 hover:border-amber-400 transition">
+        Toán 11
+      </button>
+      <button type="button" onclick="selectCategory('12')" data-cat="12" class="cat-btn px-4 py-2.5 rounded-xl text-xs font-display font-bold bg-slate-900 text-slate-300 border border-slate-700 hover:border-amber-400 transition">
+        Toán 12 &amp; LTĐH
+      </button>
+      <button type="button" onclick="selectCategory('dethi')" data-cat="dethi" class="cat-btn px-4 py-2.5 rounded-xl text-xs font-display font-bold bg-slate-900 text-cyan-300 border border-cyan-500/30 hover:border-cyan-400 transition">
+        Đề thi
+      </button>
+      <button type="button" onclick="selectCategory('chuyende')" data-cat="chuyende" class="cat-btn px-4 py-2.5 rounded-xl text-xs font-display font-bold bg-slate-900 text-cyan-300 border border-cyan-500/30 hover:border-cyan-400 transition">
+        Chuyên đề
+      </button>
+      <button type="button" onclick="selectCategory('vdc')" data-cat="vdc" class="cat-btn px-4 py-2.5 rounded-xl text-xs font-display font-bold bg-slate-900 text-amber-300 border border-amber-500/30 hover:border-amber-400 transition">
+        Câu hỏi VDC
+      </button>
+    </div>
+
+    <!-- HÀNG 2: 4 TÙY CHỌN CON TRONG MỖI THẺ + THANH TÌM KIẾM NHANH -->
+    <div class="mt-4 mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-[#0D1322] p-4 rounded-2xl border border-slate-800/90">
+      <div class="flex flex-wrap items-center gap-2" id="sub-option-tabs">
+        <button type="button" onclick="selectSubOption('all')" data-sub="all" class="sub-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-cyan-500 text-slate-950 transition">
+          Tất cả (4 mục)
+        </button>
+        <button type="button" onclick="selectSubOption('video-free')" data-sub="video-free" class="sub-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-700 hover:border-cyan-400 transition">
+          Video bài giảng (miễn phí)
+        </button>
+        <button type="button" onclick="selectSubOption('video-vip')" data-sub="video-vip" class="sub-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-900 text-amber-300 border border-slate-700 hover:border-amber-400 transition">
+          Video bài giảng (VIP)
+        </button>
+        <button type="button" onclick="selectSubOption('pdf-free')" data-sub="pdf-free" class="sub-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-700 hover:border-cyan-400 transition">
+          Tài liệu PDF (miễn phí)
+        </button>
+        <button type="button" onclick="selectSubOption('pdf-vip')" data-sub="pdf-vip" class="sub-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-900 text-amber-300 border border-slate-700 hover:border-amber-400 transition">
+          Tài liệu PDF (VIP)
+        </button>
       </div>
 
-      <!-- Bộ lọc khối lớp -->
-      <div class="flex flex-wrap gap-2" id="grade-filters">
-        <button type="button" onclick="filterMaterials('all')" data-grade="all" class="filter-btn active px-4 py-2 rounded-xl text-xs font-bold bg-amber-500 text-slate-950 transition">Tất cả</button>
-        <button type="button" onclick="filterMaterials('12')" data-grade="12" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 border border-slate-700 hover:border-amber-400 transition">Toán 12 &amp; LTĐH</button>
-        <button type="button" onclick="filterMaterials('11')" data-grade="11" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 border border-slate-700 hover:border-amber-400 transition">Toán 11</button>
-        <button type="button" onclick="filterMaterials('10')" data-grade="10" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 border border-slate-700 hover:border-amber-400 transition">Toán 10</button>
+      <!-- Ô tìm kiếm tiêu đề nhanh cho học sinh -->
+      <div class="relative w-full lg:w-72 shrink-0">
+        <input type="text" id="search-input" oninput="handleSearch(this.value)" placeholder="Tìm tiêu đề bài giảng, chuyên đề..."
+          class="w-full pl-9 pr-4 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-amber-400 transition" />
+        <svg class="w-4 h-4 text-slate-500 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+        </svg>
       </div>
     </div>
 
-    <!-- Lưới danh sách tài liệu & video (Render tự động từ mảng materialsData bên dưới) -->
+    <!-- DANH SÁCH MỤC LỤC TIÊU ĐỀ NHANH (MỤC 2 THEO YÊU CẦU CỦA THẦY) -->
+    <div id="quick-title-list-box" class="mb-8 rounded-2xl bg-[#0B101D] border border-slate-800 p-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-800/80">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+          <h3 id="list-heading" class="font-display font-bold text-sm text-amber-400 uppercase tracking-wide">
+            Danh sách mục lục: Tất cả học liệu
+          </h3>
+        </div>
+        <span id="list-counter" class="text-xs text-slate-400 font-medium"></span>
+      </div>
+      <!-- Danh sách các dòng Tiêu đề 1; Tiêu đề 2... bấm vào mở ngay bài học -->
+      <ol id="quick-title-list" class="grid md:grid-cols-2 gap-x-6 gap-y-2 text-xs sm:text-sm"></ol>
+    </div>
+
+    <!-- LƯỚI THẺ CHI TIẾT TÀI LIỆU & VIDEO -->
     <div id="materials-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
   </section>
 
@@ -476,7 +605,7 @@
         </a>
       </div>
 
-      <!-- Gói 2: Tự học VIP (Nổi bật) -->
+      <!-- Gói 2: Tự học VIP -->
       <div class="rounded-2xl bg-gradient-to-b from-[#161E31] to-[#0D1322] border-2 border-amber-500 p-6 flex flex-col justify-between shadow-xl shadow-amber-500/10 relative">
         <span class="absolute -top-3 right-5 px-3 py-0.5 rounded-full bg-amber-500 text-slate-950 font-display font-extrabold text-[11px] uppercase">
           Phổ biến nhất
@@ -543,7 +672,6 @@
       </a>
     </div>
 
-    <!-- Khung nhúng ứng dụng MBM_Oxyz_v2.0.html -->
     <div class="w-full rounded-2xl overflow-hidden border border-slate-800 shadow-2xl bg-[#070B14]">
       <iframe
         src="MBM_Oxyz_v2.0.html"
@@ -552,9 +680,6 @@
         loading="lazy">
       </iframe>
     </div>
-    <p class="text-xs text-slate-500 mt-2">
-      * Lưu ý: Đặt tệp <code class="text-cyan-400">MBM_Oxyz_v2.0.html</code> cùng thư mục với <code class="text-amber-400">index.html</code> để công cụ hiển thị đầy đủ.
-    </p>
   </section>
 
   <!-- =====================================================================
@@ -580,27 +705,31 @@
   <!-- =====================================================================
        MODAL XEM TRƯỚC TÀI LIỆU / PHÁT VIDEO BÀI GIẢNG
        ===================================================================== -->
-  <div id="lesson-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-[#0D1322] border border-slate-700 rounded-2xl max-w-3xl w-full p-6 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+  <div id="lesson-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-[#0D1322] border border-slate-700 rounded-2xl max-w-4xl w-full p-5 sm:p-6 shadow-2xl relative max-h-[92vh] overflow-y-auto">
       <button type="button" onclick="closeLessonModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl font-bold px-2">✕</button>
       <div id="modal-badge" class="inline-block text-xs font-bold px-2.5 py-1 rounded bg-cyan-500/20 text-cyan-300 mb-2"></div>
-      <h3 id="modal-title" class="font-display font-black text-xl text-white"></h3>
-      <p id="modal-desc" class="text-sm text-slate-400 mt-1"></p>
+      <h3 id="modal-title" class="font-display font-black text-lg sm:text-xl text-white pr-8"></h3>
+      <p id="modal-desc" class="text-xs sm:text-sm text-slate-400 mt-1"></p>
 
-      <!-- Khu vực hiển thị nội dung xem trước hoặc video nhúng -->
       <div id="modal-body" class="mt-4"></div>
 
-      <div class="mt-6 flex flex-wrap items-center justify-end gap-3">
-        <button type="button" onclick="closeLessonModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-bold hover:bg-slate-700">Đóng</button>
-        <a id="modal-download-btn" href="#" target="_blank" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 text-slate-950 font-display font-extrabold text-xs hover:brightness-110">
-          Mở / Tải tệp gốc ↗
-        </a>
+      <div class="mt-5 pt-4 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3">
+        <span id="modal-quota-hint" class="text-xs text-slate-400"></span>
+        <div class="flex flex-wrap items-center gap-3 ml-auto">
+          <button type="button" onclick="closeLessonModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-bold hover:bg-slate-700 transition">Đóng</button>
+          <a id="modal-download-btn" href="#" target="_blank" rel="noopener" onclick="return handleDownloadClick(event)"
+            class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 text-slate-950 font-display font-extrabold text-xs hover:brightness-110 shadow-lg shadow-amber-500/20 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            <span id="modal-download-label">Tải PDF về máy</span>
+          </a>
+        </div>
       </div>
     </div>
   </div>
 
   <!-- =====================================================================
-       MODAL NÂNG CẤP GÓI VIP (THANH TOÁN VIETQR)
+       MODAL NÂNG CẤP GÓI VIP
        ===================================================================== -->
   <div id="upgrade-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-[#0D1322] border border-amber-500/50 rounded-2xl max-w-md w-full p-6 shadow-2xl relative text-center">
@@ -626,119 +755,283 @@
 
   <!-- =====================================================================
        DỮ LIỆU BÀI GIẢNG & XỬ LÝ TƯƠNG TÁC
-       (Thầy chỉ cần thêm/sửa các mục trong danh sách materialsData dưới đây)
        ===================================================================== -->
+    <!-- Nạp dữ liệu dự phòng từ data.js (phòng trường hợp chưa điền ID Google Sheets) -->
+  <script src="data.js"></script>
+
   <script>
-    const materialsData = [
-      {
-        id: 't12-pdf-01',
-        grade: '12',
-        type: 'pdf',
-        title: 'Bài toán tô màu',
-        desc: 'Dùng n màu tô đầy hình tròn có k phần khép kín.',
-        isVip: false,
-        // Thay đường dẫn bên dưới bằng file PDF thật trong thư mục ./tailieu/ hoặc link Google Drive
-        fileUrl: './tailieu/tomau.pdf',
-        previewHtml: `
-          <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 text-sm text-slate-200 space-y-2">
-            <div class="font-bold text-amber-400">Trích đoạn đề bài mẫu:</div>
-            <p>Cho hình tròn được chia thành k hình quạt (phần) khép kín đánh số từ 1 đến k. Dùng n màu khác nhau để tô k phần đó sao cho hai phần kề nhau phải khác màu. Hỏi có bao nhiêu cách tô?</p>
-            <p class="text-xs text-cyan-400 pt-1">Gợi ý: Sử dụng nguyên lý bù trừ và truy hồi.</p>
-          </div>
-        `
-      },
-      {
-        id: 'nElJhQYnaws',
-        grade: '12',
-        type: 'video',
-        title: 'Video bài giảng: Nguyên hàm của hàm phân thức',
-        desc: 'Phương pháp triệt để xử lý các nguyên hàm có dạng phân thức.',
-        isVip: false,
-        // Dán link nhúng YouTube (https://www.youtube.com/embed/MA_VIDEO) tại đây
-        fileUrl: 'https://www.youtube.com/embed/nElJhQYnaws',
-        previewHtml: `
-      <div class="aspect-video w-full rounded-xl overflow-hidden bg-black border border-slate-800">
-        <iframe 
-          class="w-full h-full" 
-          src="https://www.youtube.com/embed/nElJhQYnaws" 
-          title="Video bài giảng MBM Math"
-          frameborder="0" 
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-          allowfullscreen>
-        </iframe>
-      </div>
-    `
-  },
-      {
-        id: 't12-pdf-02',
-        grade: '12',
-        type: 'pdf',
-        title: 'Tuyển tập 50 bài toán Vận dụng cao Hàm số & Tích phân (VIP)',
-        desc: 'Bộ đề luyện thi THPT Quốc gia mục tiêu 9+ biên soạn chuẩn LaTeX.',
-        isVip: true,
-        fileUrl: './tailieu/vdc-ham-so-tich-phan.pdf',
-        previewHtml: `
-          <div class="p-4 rounded-xl bg-slate-900/90 border border-amber-500/30 text-sm text-slate-200 space-y-2">
-            <div class="font-bold text-amber-400">Bài toán trích dẫn (VIP):</div>
-            <p>Cho hàm số $y = f(x)$ có đạo hàm liên tục trên $\mathbb{R}$ thỏa mãn $f(1) = 2$ và $\int_0^1 x f'(x)\,\mathrm{d}x = 5$. Tính giá trị của $\int_0^1 f(x)\,\mathrm{d}x$.</p>
-          </div>
-        `
-      },
-      {
-        id: 't11-pdf-01',
-        grade: '11',
-        type: 'pdf',
-        title: 'Chuyên đề Quan hệ vuông góc & Góc nhị diện trong không gian',
-        desc: 'Hệ thống hóa phương pháp xác định góc và khoảng cách theo SGK Kết nối tri thức.',
-        isVip: false,
-        fileUrl: './tailieu/quan-he-vuong-goc-11.pdf',
-        previewHtml: `
-          <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 text-sm text-slate-200 space-y-2">
-            <div class="font-bold text-cyan-400">Ví dụ minh họa:</div>
-            <p>Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $a$, cạnh bên $SA \perp (ABCD)$ và $SA = a\sqrt{3}$. Tính số đo góc nhị diện $[S, BD, C]$.</p>
-          </div>
-        `
-      },
-      {
-        id: 't11-vid-01',
-        grade: '11',
-        type: 'video',
-        title: 'Video: Phương pháp đếm Tổ hợp – Xác suất & Quy tắc cộng/nhân',
-        desc: 'Phân biệt rõ các tình huống dễ nhầm lẫn trong bài toán đếm.',
-        isVip: true,
-        fileUrl: 'https://www.youtube.com/embed/MA_VIDEO_11',
-        previewHtml: `
-          <div class="p-6 rounded-xl bg-slate-900 border border-slate-800 text-center text-sm text-slate-300">
-            Video bài giảng chuyên sâu dành cho thành viên VIP MBM Math.
-          </div>
-        `
-      },
-      {
-        id: 't10-pdf-01',
-        grade: '10',
-        type: 'pdf',
-        title: 'Toán thực tế Lớp 10: Lãi suất ngân hàng, Vàng & Đầu tư chứng khoán',
-        desc: 'Phiếu học tập trải nghiệm tài chính cá nhân gắn liền với cấp số và hàm số mũ.',
-        isVip: false,
-        fileUrl: './tailieu/toan-tai-chinh-10.pdf',
-        previewHtml: `
-          <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 text-sm text-slate-200 space-y-2">
-            <div class="font-bold text-amber-400">Bài toán thực tế:</div>
-            <p>Một người gửi tiết kiệm $100$ triệu đồng theo thể thức lãi kép kỳ hạn $1$ năm với lãi suất $6\%$/năm. Hỏi sau ít nhất bao nhiêu năm thì tổng số tiền nhận được vượt quá $150$ triệu đồng?</p>
-          </div>
-        `
+    // =========================================================================
+    // CẤU HÌNH KẾT NỐI GOOGLE SHEETS (GIAI ĐOẠN 2 — QUẢN TRỊ KHÔNG CẦN CODE)
+    // Thầy dán ID của bảng tính Google Sheets vào giữa dấu nháy đơn bên dưới:
+    // =========================================================================
+    const GOOGLE_SHEET_ID = '1mkSfwu6zgffDp46PWbDxzE17-cnfS0xlt4xK3kEuRPY';
+    const SHEET_NAME_LESSONS = 'BaiGiang';
+    const SHEET_NAME_HOT = 'Hot';
+
+    // Trích xuất ID tệp Google Drive từ mọi dạng link chia sẻ (/file/d/ID/view, ?id=ID, /open?id=ID, /uc?...id=ID)
+    function extractGoogleDriveId(url) {
+      if (!url) return null;
+      const m1 = url.match(/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/);
+      if (m1 && m1[1]) return m1[1];
+      const m2 = url.match(/drive\.google\.com\/(?:open|uc)\?[^#]*id=([A-Za-z0-9_-]+)/);
+      if (m2 && m2[1]) return m2[1];
+      return null;
+    }
+
+    // Chuẩn hóa đường dẫn xem trực tiếp (Dạng B: /preview) và đường dẫn tải thẳng (Dạng A: uc?export=download)
+    function parseMediaUrls(rawUrl, type) {
+      if (!rawUrl) return { previewUrl: '#', downloadUrl: '#', isDrivePdf: false };
+      const url = rawUrl.trim();
+
+      if (type === 'video') {
+        const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+        if (ytMatch && ytMatch[1]) {
+          const embed = `https://www.youtube.com/embed/${ytMatch[1]}`;
+          return { previewUrl: embed, downloadUrl: `https://www.youtube.com/watch?v=${ytMatch[1]}`, isDrivePdf: false };
+        }
+        return { previewUrl: url, downloadUrl: url, isDrivePdf: false };
       }
-    ];
+
+      // Xử lý PDF từ Google Drive: Dạng B (xem trực tiếp /preview) + Dạng A (tải thẳng về máy)
+      const driveId = extractGoogleDriveId(url);
+      if (driveId) {
+        return {
+          previewUrl: `https://drive.google.com/file/d/${driveId}/preview`,
+          downloadUrl: `https://drive.google.com/uc?export=download&id=${driveId}`,
+          isDrivePdf: true
+        };
+      }
+
+      // File PDF lưu cục bộ trong thư mục ./tailieu/ hoặc link trực tiếp khác
+      return {
+        previewUrl: url,
+        downloadUrl: url,
+        isDrivePdf: false
+      };
+    }
+
+    // Tạo khung xem trước trực tiếp ngay trên web MBM (giữ chân học sinh ở lại trang web)
+    function buildPreviewHtml(type, isVip, mediaUrls, previewText) {
+      const safeText = (previewText || '').trim();
+      if (type === 'video') {
+        if (mediaUrls.previewUrl.includes('youtube.com/embed/')) {
+          return `
+            <div class="space-y-3">
+              <div class="aspect-video w-full rounded-xl overflow-hidden bg-black border border-slate-800">
+                <iframe class="w-full h-full" src="${mediaUrls.previewUrl}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+              </div>
+              ${safeText ? `<div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 text-xs sm:text-sm text-slate-300">${safeText}</div>` : ''}
+            </div>
+          `;
+        }
+        return `<div class="p-4 rounded-xl bg-slate-900 border border-slate-800 text-sm text-slate-300">${safeText || 'Bấm nút bên dưới để mở video bài giảng.'}</div>`;
+      }
+
+      // Dạng PDF: Nhúng trình đọc PDF trực tiếp ngay trong khung Modal trên web MBM
+      const borderClass = isVip ? 'border-amber-500/40' : 'border-cyan-500/30';
+      const titleColor = isVip ? 'text-amber-400' : 'text-cyan-400';
+      const isLocalOrDirectPdf = mediaUrls.previewUrl !== '#' && !mediaUrls.previewUrl.includes('THAY_ID_FILE_GOOGLE_DRIVE');
+
+      if (isLocalOrDirectPdf) {
+        return `
+          <div class="space-y-3">
+            ${safeText ? `
+              <div class="p-3.5 rounded-xl bg-slate-900/90 border ${borderClass} text-xs sm:text-sm text-slate-200">
+                <span class="font-bold ${titleColor} mr-1.5">Tóm tắt nội dung:</span>
+                <span>${safeText}</span>
+              </div>
+            ` : ''}
+            <div class="w-full h-[62vh] min-h-[420px] rounded-xl overflow-hidden border border-slate-700/90 bg-slate-950 relative">
+              <iframe
+                src="${mediaUrls.previewUrl}"
+                class="w-full h-full border-0"
+                title="Xem trực tiếp tài liệu PDF MBM Math"
+                allow="autoplay">
+              </iframe>
+            </div>
+            <p class="text-[11px] text-slate-400">
+              * Em có thể đọc toàn bộ nội dung tài liệu trực tiếp ngay tại khung trên. Nếu thấy ưng ý, hãy bấm nút <strong class="text-amber-400">Tải PDF về máy</strong> ở góc dưới bên phải.
+            </p>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="p-4 rounded-xl bg-slate-900/90 border ${borderClass} text-sm text-slate-200 space-y-2">
+          <div class="font-bold ${titleColor}">${isVip ? 'Trích đoạn tài liệu VIP:' : 'Tóm tắt / Trích đoạn xem trước:'}</div>
+          <p class="leading-relaxed">${safeText || 'Tài liệu đã sẵn sàng. Bấm nút <strong>Tải PDF về máy</strong> bên dưới để tải tệp về.'}</p>
+        </div>
+      `;
+    }
+
+    // Phân tích dữ liệu JSON trả về từ Google Visualization API
+    function parseGvizResponse(text) {
+      const jsonStr = text.substring(text.indexOf('{'), text.lastIndexOf('}') + 1);
+      const data = JSON.parse(jsonStr);
+      const cols = data.table.cols.map(c => (c.label || '').trim());
+      return data.table.rows.map(r => {
+        const obj = {};
+        r.c.forEach((cell, idx) => {
+          const key = cols[idx] || `col_${idx}`;
+          obj[key] = cell ? (cell.v !== null && cell.v !== undefined ? String(cell.v).trim() : '') : '';
+        });
+        return obj;
+      });
+    }
+
+    async function loadDataFromGoogleSheets() {
+      // Chuẩn hóa cả dữ liệu dự phòng trong data.js để hỗ trợ xem trước PDF trực tiếp
+      materialsData.forEach(item => {
+        const urls = parseMediaUrls(item.fileUrl, item.type);
+        item.previewUrl = urls.previewUrl;
+        item.downloadUrl = urls.downloadUrl;
+        if (item.type === 'pdf' && urls.isDrivePdf) {
+          item.previewHtml = buildPreviewHtml('pdf', item.isVip, urls, item.desc);
+        }
+      });
+
+      if (!GOOGLE_SHEET_ID || GOOGLE_SHEET_ID === 'DAN_ID_GOOGLE_SHEETS_CUA_THAY_VAO_DAY') {
+        console.info('[MBM Math] Chưa cấu hình GOOGLE_SHEET_ID, đang sử dụng dữ liệu mẫu từ data.js');
+        return;
+      }
+
+      try {
+        // 1. Tải danh sách bài giảng từ tab BaiGiang
+        const lessonsEndpoint = `https://docs.google.com/spreadsheets/d/${GOOGLE_SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(SHEET_NAME_LESSONS)}`;
+        const resLessons = await fetch(lessonsEndpoint);
+        if (resLessons.ok) {
+          const rawText = await resLessons.text();
+          const rows = parseGvizResponse(rawText);
+          const parsedMaterials = rows
+            .filter(r => r.id && r.title)
+            .map(r => {
+              const cat = (r.category || '12').toLowerCase();
+              const type = (r.type || 'pdf').toLowerCase() === 'video' ? 'video' : 'pdf';
+              const isVip = String(r.isVip).toUpperCase() === 'TRUE';
+              const mediaUrls = parseMediaUrls(r.fileUrl, type);
+              return {
+                id: r.id,
+                category: cat,
+                type: type,
+                isVip: isVip,
+                title: r.title,
+                desc: r.desc || '',
+                fileUrl: mediaUrls.previewUrl,
+                previewUrl: mediaUrls.previewUrl,
+                downloadUrl: mediaUrls.downloadUrl,
+                previewHtml: buildPreviewHtml(type, isVip, mediaUrls, r.previewText)
+              };
+            });
+
+          if (parsedMaterials.length > 0) {
+            materialsData.length = 0;
+            materialsData.push(...parsedMaterials);
+          }
+        }
+
+        // 2. Tải cấu hình tin Hot từ tab Hot
+        const hotEndpoint = `https://docs.google.com/spreadsheets/d/${GOOGLE_SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(SHEET_NAME_HOT)}`;
+        const resHot = await fetch(hotEndpoint);
+        if (resHot.ok) {
+          const hotText = await resHot.text();
+          const hotRows = parseGvizResponse(hotText);
+          if (hotRows.length > 0) {
+            const h = hotRows[0];
+            HOT_FEATURED_CONFIG.enabled = String(h.enabled).toUpperCase() === 'TRUE';
+            if (h.badge) HOT_FEATURED_CONFIG.badge = h.badge;
+            if (h.bannerText) HOT_FEATURED_CONFIG.bannerText = h.bannerText;
+            HOT_FEATURED_CONFIG.targetMaterialId = h.targetMaterialId || '';
+            if (h.externalUrl) HOT_FEATURED_CONFIG.externalUrl = h.externalUrl;
+          }
+        }
+      } catch (err) {
+        console.warn('[MBM Math] Không thể kết nối Google Sheets, dùng dữ liệu dự phòng:', err);
+      }
+    }
+
+    function initHotBanner() {
+      const wrapper = document.getElementById('hot-announcement-wrapper');
+      if (!HOT_FEATURED_CONFIG.enabled) {
+        if (wrapper) wrapper.style.display = 'none';
+        return;
+      }
+      if (wrapper) wrapper.style.display = 'block';
+      document.getElementById('hot-badge-text').textContent = HOT_FEATURED_CONFIG.badge;
+      document.getElementById('hot-marquee-text-1').textContent = HOT_FEATURED_CONFIG.bannerText;
+      document.getElementById('hot-marquee-text-2').textContent = HOT_FEATURED_CONFIG.bannerText;
+    }
+
+    function openHotContent() {
+      if (HOT_FEATURED_CONFIG.targetMaterialId) {
+        const targetItem = materialsData.find(m => m.id === HOT_FEATURED_CONFIG.targetMaterialId);
+        if (targetItem) {
+          selectCategory(targetItem.category);
+          selectSubOption('all');
+          const libSection = document.getElementById('library');
+          if (libSection) libSection.scrollIntoView({ behavior: 'smooth' });
+          handleAccessMaterial(targetItem.id);
+          return;
+        }
+      }
+      if (HOT_FEATURED_CONFIG.externalUrl) {
+        window.open(HOT_FEATURED_CONFIG.externalUrl, '_blank');
+      }
+    }
 
     let remainingQuota = 3;
     let isVipUser = false;
-    let currentFilter = 'all';
+    let currentCategory = 'all';
+    let currentSubOption = 'all';
+    let currentSearch = '';
+    let activeModalItem = null;
+
+    function getFilteredMaterials() {
+      return materialsData.filter(item => {
+        const matchCat = currentCategory === 'all' || item.category === currentCategory;
+        let matchSub = true;
+        if (currentSubOption === 'video-free') matchSub = (item.type === 'video' && !item.isVip);
+        else if (currentSubOption === 'video-vip') matchSub = (item.type === 'video' && item.isVip);
+        else if (currentSubOption === 'pdf-free') matchSub = (item.type === 'pdf' && !item.isVip);
+        else if (currentSubOption === 'pdf-vip') matchSub = (item.type === 'pdf' && item.isVip);
+
+        const q = currentSearch.trim().toLowerCase();
+        const matchQuery = !q || item.title.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q);
+        return matchCat && matchSub && matchQuery;
+      });
+    }
 
     function renderMaterials() {
+      const filtered = getFilteredMaterials();
+
+      const catText = CATEGORY_LABELS[currentCategory] || 'Tất cả';
+      const subText = SUB_LABELS[currentSubOption] || 'Tất cả';
+      document.getElementById('list-heading').textContent = `Mục lục: ${catText} • ${subText}`;
+      document.getElementById('list-counter').textContent = `Tìm thấy ${filtered.length} mục`;
+
+      const listEl = document.getElementById('quick-title-list');
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<li class="text-slate-500 italic col-span-2">Chưa có mục nào khớp với bộ lọc hiện tại.</li>`;
+      } else {
+        listEl.innerHTML = filtered.map((item, idx) => {
+          const badgeColor = item.isVip ? 'text-amber-400' : 'text-cyan-400';
+          const tagText = item.type === 'video' ? (item.isVip ? '[Video VIP]' : '[Video]') : (item.isVip ? '[PDF VIP]' : '[PDF]');
+          return `
+            <li class="flex items-start gap-2 py-1.5 px-2.5 rounded-lg hover:bg-slate-800/70 transition">
+              <span class="font-display font-bold text-slate-500 shrink-0">${idx + 1}.</span>
+              <button type="button" onclick="handleAccessMaterial('${item.id}')" class="text-left text-slate-200 hover:text-amber-300 transition leading-snug">
+                <span class="${badgeColor} font-semibold text-xs mr-1">${tagText}</span>
+                <span>${item.title}</span>
+              </button>
+            </li>
+          `;
+        }).join('');
+      }
+
       const grid = document.getElementById('materials-grid');
-      const filtered = currentFilter === 'all'
-        ? materialsData
-        : materialsData.filter(item => item.grade === currentFilter);
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-10 text-slate-400 text-sm">Không tìm thấy tài liệu hoặc video phù hợp.</div>`;
+        return;
+      }
 
       grid.innerHTML = filtered.map(item => {
         const isPdf = item.type === 'pdf';
@@ -750,13 +1043,15 @@
           ? '<span class="px-2.5 py-0.5 rounded-md bg-amber-500 text-slate-950 text-[11px] font-display font-extrabold">VIP</span>'
           : '<span class="px-2.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-[11px] font-bold">MIỄN PHÍ</span>';
 
+        const catBadgeText = CATEGORY_LABELS[item.category] || item.category;
+
         return `
           <div class="rounded-2xl bg-[#0D1322] border border-slate-800 hover:border-amber-500/40 p-5 flex flex-col justify-between transition shadow-lg">
             <div>
               <div class="flex items-center justify-between gap-2 mb-3">
-                <div class="flex items-center gap-2">
+                <div class="flex items-center gap-2 flex-wrap">
                   ${typeBadge}
-                  <span class="text-xs text-slate-400 font-semibold">Lớp ${item.grade}</span>
+                  <span class="text-xs text-slate-400 font-semibold">${catBadgeText}</span>
                 </div>
                 ${vipBadge}
               </div>
@@ -770,25 +1065,44 @@
                   ? 'bg-amber-500/15 text-amber-300 border border-amber-500/40 hover:bg-amber-500/25'
                   : 'bg-cyan-500/15 text-cyan-300 border border-cyan-500/40 hover:bg-cyan-500/25'
               }">
-              <span>${item.isVip && !isVipUser ? 'Mở khóa VIP để xem & tải' : (isPdf ? 'Xem trước & Tải PDF' : 'Xem Video bài giảng')}</span>
+              <span>${item.isVip && !isVipUser ? 'Mở khóa VIP để xem & tải' : (isPdf ? 'Xem trực tiếp PDF trên web' : 'Xem Video bài giảng')}</span>
             </button>
           </div>
         `;
       }).join('');
     }
 
-    function filterMaterials(grade) {
-      currentFilter = grade;
-      document.querySelectorAll('.filter-btn').forEach(btn => {
-        if (btn.dataset.grade === grade) {
-          btn.className = 'filter-btn active px-4 py-2 rounded-xl text-xs font-bold bg-amber-500 text-slate-950 transition';
+    function selectCategory(cat) {
+      currentCategory = cat;
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.className = 'cat-btn px-4 py-2.5 rounded-xl text-xs font-display font-extrabold bg-amber-500 text-slate-950 shadow-md shadow-amber-500/20 transition';
         } else {
-          btn.className = 'filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 border border-slate-700 hover:border-amber-400 transition';
+          btn.className = 'cat-btn px-4 py-2.5 rounded-xl text-xs font-display font-bold bg-slate-900 text-slate-300 border border-slate-700 hover:border-amber-400 transition';
         }
       });
       renderMaterials();
     }
 
+    function selectSubOption(sub) {
+      currentSubOption = sub;
+      document.querySelectorAll('.sub-btn').forEach(btn => {
+        if (btn.dataset.sub === sub) {
+          btn.className = 'sub-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-cyan-500 text-slate-950 transition';
+        } else {
+          const isVipBtn = btn.dataset.sub.includes('vip');
+          btn.className = `sub-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-900 ${isVipBtn ? 'text-amber-300' : 'text-slate-300'} border border-slate-700 hover:border-cyan-400 transition`;
+        }
+      });
+      renderMaterials();
+    }
+
+    function handleSearch(val) {
+      currentSearch = val;
+      renderMaterials();
+    }
+
+    // Bước 1: Cho phép học sinh XEM TRỰC TIẾP nội dung trên web trước (chưa trừ lượt tải)
     function handleAccessMaterial(id) {
       const item = materialsData.find(m => m.id === id);
       if (!item) return;
@@ -798,20 +1112,30 @@
         return;
       }
 
-      if (!isVipUser) {
-        if (remainingQuota <= 0) {
-          openUpgradeModal();
-          return;
-        }
-        remainingQuota--;
-        updateQuotaUI();
-      }
-
-      document.getElementById('modal-badge').textContent = `TOÁN ${item.grade} • ${item.type.toUpperCase()}`;
+      activeModalItem = item;
+      const catBadgeText = CATEGORY_LABELS[item.category] || item.category;
+      document.getElementById('modal-badge').textContent = `${catBadgeText.toUpperCase()} • ${item.type.toUpperCase()}`;
       document.getElementById('modal-title').textContent = item.title;
       document.getElementById('modal-desc').textContent = item.desc;
       document.getElementById('modal-body').innerHTML = item.previewHtml;
-      document.getElementById('modal-download-btn').href = item.fileUrl;
+
+      const dlBtn = document.getElementById('modal-download-btn');
+      const dlLabel = document.getElementById('modal-download-label');
+      const quotaHint = document.getElementById('modal-quota-hint');
+
+      if (item.type === 'pdf') {
+        dlBtn.href = item.downloadUrl || item.fileUrl;
+        dlBtn.setAttribute('download', '');
+        dlLabel.textContent = 'Tải PDF về máy';
+        quotaHint.innerHTML = isVipUser
+          ? 'Tài khoản <strong class="text-cyan-400">VIP</strong>: Tải không giới hạn'
+          : `Xem trực tiếp miễn phí • Còn <strong class="text-amber-400">${remainingQuota}/3</strong> lượt tải về máy trong tuần`;
+      } else {
+        dlBtn.href = item.downloadUrl || item.fileUrl;
+        dlBtn.removeAttribute('download');
+        dlLabel.textContent = 'Mở trên YouTube ↗';
+        quotaHint.innerHTML = 'Đang phát video trực tiếp tại MBM Math';
+      }
 
       const modal = document.getElementById('lesson-modal');
       modal.classList.remove('hidden');
@@ -823,8 +1147,32 @@
       }
     }
 
+    // Bước 2: Chỉ khi học sinh thấy ưng ý và bấm "Tải PDF về máy" mới kiểm tra và trừ 1 lượt tải
+    function handleDownloadClick(event) {
+      if (!activeModalItem || activeModalItem.type !== 'pdf') {
+        return true; // Video mở sang YouTube không trừ lượt tải PDF
+      }
+
+      if (!isVipUser) {
+        if (remainingQuota <= 0) {
+          event.preventDefault();
+          closeLessonModal();
+          openUpgradeModal();
+          return false;
+        }
+        remainingQuota--;
+        updateQuotaUI();
+        const quotaHint = document.getElementById('modal-quota-hint');
+        if (quotaHint) {
+          quotaHint.innerHTML = `Đã tải xuống • Còn <strong class="text-amber-400">${remainingQuota}/3</strong> lượt tải trong tuần`;
+        }
+      }
+      return true;
+    }
+
     function closeLessonModal() {
       document.getElementById('lesson-modal').classList.add('hidden');
+      document.getElementById('modal-body').innerHTML = '';
     }
 
     function openUpgradeModal() {
@@ -856,8 +1204,12 @@
       document.getElementById('mobile-menu').classList.toggle('hidden');
     }
 
-    // Khởi tạo giao diện ban đầu
-    renderMaterials();
+    // Khởi tạo ứng dụng: nạp Google Sheets trước rồi hiển thị giao diện
+    (async function bootstrapApp() {
+      await loadDataFromGoogleSheets();
+      initHotBanner();
+      renderMaterials();
+    })();
   </script>
 </body>
 </html>
