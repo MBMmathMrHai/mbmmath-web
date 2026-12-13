@@ -11,10 +11,10 @@
 const HOT_FEATURED_CONFIG = {
   enabled: true, // Đổi thành false nếu thầy muốn tạm ẩn thanh thông báo này
   badge: 'MỚI • HOT',
-  bannerText: 'Giải câu chặn 10 của trường Nguyễn Khuyến vừa thi ngày 12/12/2026 – Phân tích tư duy đột phá!',
+  bannerText: 'Giải câu chặn 10 của trường Nguyễn Khuyến BD vừa thi ngày 14/12/2026 – Phân tích tư duy đột phá!',
   // CÁCH 1 (Khuyên dùng): Điền đúng 'id' của video đã khai báo trong materialsData bên dưới
   // Khi học sinh bấm vào, web sẽ tự động cuộn tới thẻ tương ứng và bật ngay video bài giảng!
-  targetMaterialId: 'vdc-vf-01',
+  targetMaterialId: 'nElJhQYnaws',
   // CÁCH 2 (Dự phòng): Nếu thầy muốn mở thẳng một đường link YouTube/Web bên ngoài mà chưa kịp thêm vào materialsData,
   // hãy để targetMaterialId: '' và dán link vào externalUrl bên dưới:
   externalUrl: 'https://www.youtube.com/watch?v=nElJhQYnaws'
