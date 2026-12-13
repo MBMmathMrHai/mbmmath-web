@@ -1120,7 +1120,7 @@
       document.getElementById('modal-body').innerHTML = item.previewHtml;
 
       const dlBtn = document.getElementById('modal-download-btn');
-      const dlIcon = document.getElementById('modal-download-icon');
+      const dlIcon = dlBtn ? dlBtn.querySelector('svg') : null;
       const dlLabel = document.getElementById('modal-download-label');
       const quotaHint = document.getElementById('modal-quota-hint');
 
